@@ -1,0 +1,176 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6sb0xw7ec02v"]
+
+[ext_resource type="Script" path="res://control.gd" id="1_l2aca"]
+[ext_resource type="Texture2D" uid="uid://ciups088kka6n" path="res://images/flag.jpg" id="2_8g6y1"]
+[ext_resource type="Theme" uid="uid://0kxqpvm0i0cq" path="res://cust_ui/kenney_ui_theme.tres" id="2_8jpd1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2md7c"]
+texture = ExtResource("2_8g6y1")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l2aca")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_2md7c")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ButtonStart" type="Button" parent="PanelContainer/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Start"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainerChoice" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="VBoxContainerLeft" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="SelectedVehicle" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice/VBoxContainerLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Ambulance"
+
+[node name="VBoxContainerRight" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="SelectedPit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice/VBoxContainerRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+toggle_mode = true
+button_pressed = true
+button_mask = 0
+text = "Weeoomp"
+
+[node name="ColorRectW" type="ColorRect" parent="PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+color = Color(0, 0, 0, 0)
+
+[node name="HBoxContainerList" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="VBoxContainerLeft" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="ButtonAmbulance" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Ambulance"
+
+[node name="ButtonRaceCar" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Race Car	"
+
+[node name="ButtonMonster" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Monster Truck"
+
+[node name="VBoxContainerRight" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="Wee" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Weeoomp"
+
+[node name="Flat" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Flat"
+
+[node name="Hills" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Hills"
+
+[node name="Loop" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+theme = ExtResource("2_8jpd1")
+text = "Loop"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/MarginContainer/VBoxContainer/ButtonStart" to="." method="_on_button_start_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice/VBoxContainerLeft/SelectedVehicle" to="." method="_on_button_ambulance_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerChoice/VBoxContainerRight/SelectedPit" to="." method="_on_loop_2_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft/ButtonAmbulance" to="." method="_on_button_ambulance_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft/ButtonRaceCar" to="." method="_on_button_race_car_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerLeft/ButtonMonster" to="." method="_on_button_monster_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight/Wee" to="." method="_on_loop_2_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight/Flat" to="." method="_on_flat_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight/Hills" to="." method="_on_hills_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainerList/VBoxContainerRight/Loop" to="." method="_on_loop_pressed"]

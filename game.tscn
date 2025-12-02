@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://fxd6yyhiqety"]
+
+[ext_resource type="MeshLibrary" uid="uid://dxx8swq2rmwjo" path="res://Models/tiles2.tres" id="1_303es"]
+[ext_resource type="Script" path="res://game.gd" id="1_sdet0"]
+[ext_resource type="PackedScene" uid="uid://cb8erh1s6scs5" path="res://car.tscn" id="3_7pdxs"]
+[ext_resource type="PackedScene" uid="uid://b1temaxdefb7s" path="res://Models/DAE format/treeLarge.dae" id="3_aaqj4"]
+[ext_resource type="PackedScene" uid="uid://duxca1sjxcoi3" path="res://Models/DAE format/overheadRoundColored.dae" id="4_wxmyq"]
+[ext_resource type="PackedScene" uid="uid://cjwme0csmgt4" path="res://Models/DAE format/grandStandRound.dae" id="5_5qwbh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_c4dan"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_i17e1"]
+sky_material = SubResource("ProceduralSkyMaterial_c4dan")
+
+[sub_resource type="Environment" id="Environment_hn323"]
+background_mode = 2
+sky = SubResource("Sky_i17e1")
+tonemap_mode = 2
+
+[node name="Game" type="Node3D" node_paths=PackedStringArray("car")]
+script = ExtResource("1_sdet0")
+car = NodePath("RaceCar")
+
+[node name="GridMap" type="GridMap" parent="."]
+transform = Transform3D(12, 0, 0, 0, 12, 0, 0, 0, 12, -110, -12, 0)
+mesh_library = ExtResource("1_303es")
+data = {
+"cells": PackedInt32Array(4, 65533, 1441796, 5, 65534, 655364, 4, 2, 1048580, 5, 1, 655411, 5, 0, 655411, 5, 65535, 655411, 3, 1, 4, 3, 65534, 51, 3, 65535, 51, 3, 0, 51)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Environmnet" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environmnet"]
+environment = SubResource("Environment_hn323")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environmnet"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="RaceCar" parent="." instance=ExtResource("3_7pdxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.367754, 0)
+
+[node name="trees" type="Node3D" parent="."]
+
+[node name="treeLarge" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.00772, -0.36703, -5.6156)
+
+[node name="treeLarge2" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.00772, -0.36703, 6.50029)
+
+[node name="treeLarge3" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.00772, -0.36703, 16.9131)
+
+[node name="treeLarge4" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.00772, -0.36703, 34.359)
+
+[node name="treeLarge5" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.00772, -0.36703, -28.204)
+
+[node name="treeLarge6" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5394, -0.36703, -5.6156)
+
+[node name="treeLarge7" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5394, -0.36703, 6.50029)
+
+[node name="treeLarge8" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5394, -0.36703, 16.9131)
+
+[node name="treeLarge9" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5394, -0.36703, 34.359)
+
+[node name="treeLarge10" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 22.5394, -0.36703, -28.204)
+
+[node name="treeLarge11" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -27.3064, -0.36703, -5.6156)
+
+[node name="treeLarge12" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -27.3064, -0.36703, 6.50029)
+
+[node name="treeLarge13" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -27.3064, -0.36703, 16.9131)
+
+[node name="treeLarge14" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -27.3064, -0.36703, 34.359)
+
+[node name="treeLarge15" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -27.3064, -0.36703, -28.204)
+
+[node name="treeLarge16" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.7747, -0.36703, -5.6156)
+
+[node name="treeLarge17" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.7747, -0.36703, 6.50029)
+
+[node name="treeLarge18" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.7747, -0.36703, 16.9131)
+
+[node name="treeLarge19" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.7747, -0.36703, 34.359)
+
+[node name="treeLarge20" parent="trees" instance=ExtResource("3_aaqj4")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -13.7747, -0.36703, -28.204)
+
+[node name="overheadRoundColored" parent="." instance=ExtResource("4_wxmyq")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 7.9649, 0, 0)
+
+[node name="grandStandRound" parent="." instance=ExtResource("5_5qwbh")]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 1.0408, -6.94813, 59.1699)
+
+[node name="grandStandRound2" parent="." instance=ExtResource("5_5qwbh")]
+transform = Transform3D(-1.31134e-06, 0, -30, 0, 30, 0, 30, 0, -1.31134e-06, -24.6719, -6.94813, 40.283)
+
+[node name="grandStandRound3" parent="." instance=ExtResource("5_5qwbh")]
+transform = Transform3D(-30, 0, 2.62268e-06, 0, 30, 0, -2.62268e-06, 0, -30, -4.94878, -6.94813, -58.3533)
+
+[node name="grandStandRound4" parent="." instance=ExtResource("5_5qwbh")]
+transform = Transform3D(3.93402e-06, 0, 30, 0, 30, 0, -30, 0, 3.93402e-06, 20.7639, -6.94813, -39.4664)

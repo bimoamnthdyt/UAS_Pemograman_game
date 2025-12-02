@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkdxge7ueq0fn"]
+
+[ext_resource type="PackedScene" uid="uid://b1ds88a3c3wfq" path="res://Models/DAE format/grandStand.dae" id="1_50tmy"]
+
+[node name="grandStand" instance=ExtResource("1_50tmy")]

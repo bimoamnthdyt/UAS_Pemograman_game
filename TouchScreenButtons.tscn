@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://7mgexpt6k2r2"]
+
+[ext_resource type="Texture2D" uid="uid://ctiph7d513mf8" path="res://images/arrow-right-w.png" id="1_7oj5l"]
+[ext_resource type="Texture2D" uid="uid://dht72eoc3mbjb" path="res://images/arrow-right.png" id="2_aplto"]
+[ext_resource type="Texture2D" uid="uid://dhcarkuja2vbh" path="res://images/video-camera.png" id="3_mdj4a"]
+[ext_resource type="Texture2D" uid="uid://jqbtxi1eefyy" path="res://images/refresh.png" id="4_avb2r"]
+
+[node name="TouchScreen" type="CanvasLayer"]
+
+[node name="HBoxLeftBottom" type="HBoxContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ButtonLeft" type="TouchScreenButton" parent="HBoxLeftBottom"]
+position = Vector2(160, 0)
+rotation = -3.14159
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_7oj5l")
+texture_pressed = ExtResource("2_aplto")
+action = "ui_left"
+
+[node name="ButtonRight" type="TouchScreenButton" parent="HBoxLeftBottom"]
+position = Vector2(160, -160)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_7oj5l")
+texture_pressed = ExtResource("2_aplto")
+action = "ui_right"
+
+[node name="HBoxRightBottom" type="HBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ButtonUp" type="TouchScreenButton" parent="HBoxRightBottom"]
+position = Vector2(0, -160)
+rotation = 1.5708
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_7oj5l")
+texture_pressed = ExtResource("2_aplto")
+action = "ui_down"
+
+[node name="ButtonDown" type="TouchScreenButton" parent="HBoxRightBottom"]
+position = Vector2(-160, -160)
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_7oj5l")
+texture_pressed = ExtResource("2_aplto")
+action = "ui_up"
+
+[node name="HBoxLeftTop" type="HBoxContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="ButtonChangeCamera" type="TouchScreenButton" parent="HBoxLeftTop"]
+visible = false
+position = Vector2(16, 16)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_mdj4a")
+action = "change_camera"
+
+[node name="HBoxRightTop" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+size_flags_horizontal = 0
+
+[node name="ButtonRestart" type="TouchScreenButton" parent="HBoxRightTop"]
+position = Vector2(-144, 16)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_avb2r")
+action = "reload"

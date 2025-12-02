@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://d32fnpc0ilbun"]
+
+[ext_resource type="Script" path="res://lap_data.gd" id="1_5l2m3"]
+[ext_resource type="Theme" uid="uid://0kxqpvm0i0cq" path="res://cust_ui/kenney_ui_theme.tres" id="1_kitq6"]
+[ext_resource type="FontFile" uid="uid://cdq73h3rd4qrv" path="res://ui/Font/Kenney Future.ttf" id="2_ensj8"]
+
+[node name="LapData" type="HBoxContainer"]
+custom_minimum_size = Vector2(380, 0)
+script = ExtResource("1_5l2m3")
+
+[node name="Lap" type="Label" parent="."]
+custom_minimum_size = Vector2(144, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_kitq6")
+theme_override_fonts/font = ExtResource("2_ensj8")
+theme_override_font_sizes/font_size = 36
+text = "LAP 3"
+
+[node name="TimeMin" type="Label" parent="."]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_kitq6")
+theme_override_fonts/font = ExtResource("2_ensj8")
+theme_override_font_sizes/font_size = 36
+text = "8:"
+horizontal_alignment = 2
+
+[node name="TimeSec" type="Label" parent="."]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_kitq6")
+theme_override_fonts/font = ExtResource("2_ensj8")
+theme_override_font_sizes/font_size = 36
+text = "34."
+horizontal_alignment = 2
+
+[node name="TimeDec" type="Label" parent="."]
+custom_minimum_size = Vector2(72, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_kitq6")
+theme_override_fonts/font = ExtResource("2_ensj8")
+theme_override_font_sizes/font_size = 36
+text = "45"
+horizontal_alignment = 2

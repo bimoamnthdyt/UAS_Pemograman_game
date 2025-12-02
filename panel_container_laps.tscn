@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://0r57goey02ln"]
+
+[ext_resource type="Theme" uid="uid://0kxqpvm0i0cq" path="res://cust_ui/kenney_ui_theme.tres" id="1_g7con"]
+[ext_resource type="Script" path="res://panel_container_laps.gd" id="2_yxnba"]
+
+[node name="PanelContainerLaps" type="PanelContainer"]
+modulate = Color(1, 1, 1, 0.752941)
+custom_minimum_size = Vector2(400, 80)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("1_g7con")
+script = ExtResource("2_yxnba")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2

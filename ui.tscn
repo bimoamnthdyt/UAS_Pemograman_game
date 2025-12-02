@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvaa364n7xg2c"]
+
+[ext_resource type="Script" path="res://ui.gd" id="1_bl4mc"]
+[ext_resource type="Theme" uid="uid://0kxqpvm0i0cq" path="res://cust_ui/kenney_ui_theme.tres" id="2_nuii1"]
+[ext_resource type="FontFile" uid="uid://cdq73h3rd4qrv" path="res://ui/Font/Kenney Future.ttf" id="3_627vu"]
+[ext_resource type="PackedScene" uid="uid://0r57goey02ln" path="res://panel_container_laps.tscn" id="4_mrvle"]
+
+[sub_resource type="Curve" id="Curve_r7fjo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.169192, 0.84913), 1.75177, 1.75177, 0, 0, Vector2(0.386364, 0.94971), 0.128117, 0.128117, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_bl4mc")
+speed_curve = SubResource("Curve_r7fjo")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+modulate = Color(1, 1, 1, 0.627451)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainerKmph" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("2_nuii1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainerKmph"]
+layout_mode = 2
+
+[node name="LabelSpeedKmph" type="Label" parent="MarginContainer/VBoxContainer/PanelContainerKmph/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme = ExtResource("2_nuii1")
+theme_override_fonts/font = ExtResource("3_627vu")
+theme_override_font_sizes/font_size = 36
+text = "302 kmph"
+horizontal_alignment = 2
+
+[node name="HSliderSpeedWatch" type="HSlider" parent="MarginContainer/VBoxContainer/PanelContainerKmph/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_nuii1")
+
+[node name="PanelContainerLaps" parent="MarginContainer/VBoxContainer" instance=ExtResource("4_mrvle")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
